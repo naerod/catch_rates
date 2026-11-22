@@ -73,3 +73,8 @@
   .mk-tabs button { flex: 1; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .mk-detail, .mk-skel div, .mk-skel-chart { animation: none; } }
+
+/* Flèche maison (DA.md, 2026-11-22) : celle du navigateur colle au bord. Même marge à droite que le texte à gauche. */
+.mk-sort select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: calc(8px + 28px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath fill='%238b909a' d='M12 15.4 6 9.4 7.4 8l4.6 4.6L16.6 8 18 9.4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center; background-size: 20px; }

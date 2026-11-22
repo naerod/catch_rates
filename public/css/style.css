@@ -1343,3 +1343,8 @@ footer {
 /* Separateur d'annee sur la page Evenements : fine ligne et petit libelle */
 .year-sep { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.75rem; margin: 0.25rem 0 -0.5rem; font: 600 0.8rem var(--font-head); letter-spacing: 0.12em; color: var(--text-muted); }
 .year-sep::after { content: ''; flex: 1; height: 1px; background: var(--card-border); }
+
+/* Flèche maison (DA.md, 2026-11-22) : celle du navigateur colle au bord. Même marge à droite que le texte à gauche. */
+.input-select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: calc(0.6rem + 28px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath fill='%238b909a' d='M12 15.4 6 9.4 7.4 8l4.6 4.6L16.6 8 18 9.4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.6rem center; background-size: 20px; }
