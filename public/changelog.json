@@ -10,11 +10,13 @@
       },
       "fr": [
         "Description, adresse canonique et aperçu de partage pour les moteurs de recherche.",
-        "Plan du site (sitemap) et robots.txt valides."
+        "Plan du site (sitemap) et robots.txt valides.",
+        "Police Google Sans partout (Google Sans Flex retirée), plus fine et plus lisible."
       ],
       "en": [
         "Description, canonical address and share preview for search engines.",
-        "Valid sitemap and robots.txt."
+        "Valid sitemap and robots.txt.",
+        "Google Sans font everywhere (Google Sans Flex removed), lighter and more readable."
       ]
     },
     {
