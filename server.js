@@ -544,6 +544,14 @@ app.get('/changelog', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'changelog.html'));
 });
 
+// SEO : robots.txt et sitemap.xml (sans eux, '*' renvoie la page d'accueil, donc un faux sitemap en HTML)
+const SITE_URL = 'https://catchr.naerod.com';
+const isPreprod = (req) => (req.hostname || '').startsWith('preprod-');
+app.get('/robots.txt', (req, res) => res.type('text/plain').send(
+  isPreprod(req) ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${SITE_URL}/sitemap.xml\n`));
+app.get('/sitemap.xml', (req, res) => res.type('application/xml').send(
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE_URL}/</loc></url>\n  <url><loc>${SITE_URL}/changelog</loc></url>\n</urlset>\n`));
+
 // API inconnue : 404 JSON (et non la page HTML de l'application)
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 
