@@ -87,9 +87,26 @@ function seedEvents() {
 app.use(express.json({ limit: '50kb' }));
 // Cloudflare garde les statiques 4 h cote navigateur : on versionne leurs URL (?v=<version du changelog>) pour qu'un deploiement les renouvelle tout de suite.
 const APP_V = JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'changelog.json'), 'utf8')).versions[0].v;
-const INDEX_HTML = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8')
+// Fonctions activables par environnement (CATCHR_MARKET=1 en preprod ; absent = desactive, cas de la prod).
+// Le code Market reste dans le depot ; desactive, il n'est ni monte, ni servi, ni liste (onglet, routes, changelog).
+const MARKET_ON = process.env.CATCHR_MARKET === '1';
+const NAV_NO_MARKET = JSON.stringify([
+  { key: 'nav_events', label: 'Event swarms', page: 'events', href: '#', tone: 'events' },
+  { key: 'nav_money', label: 'Money making', page: 'money', href: '#', tone: 'money' },
+]);   // shortcut: copie du preset naerod-header sans Market ; a revoir si le preset catchr change
+let indexSrc = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
+if (!MARKET_ON) indexSrc = indexSrc
+  .replace(/[ \t]*<link rel="stylesheet" href="\/css\/market\.css" \/>\n/, '')
+  .replace(/[ \t]*<script src="\/js\/market\.js"><\/script>\n/, '')
+  .replace(/[ \t]*<section id="page-market"[\s\S]*?<\/section>\n/, '')
+  .replace('<naerod-header site="catchr"', `<naerod-header site="catchr" nav='${NAV_NO_MARKET}'`);
+const INDEX_HTML = indexSrc
   .replace(/((?:src|href)="\/(?:js|css)\/[^"]+\.(?:js|css))"/g, `$1?v=${APP_V}"`)
   .replace('</head>', `  <meta name="app-version" content="${APP_V}" />\n</head>`);
+// Changelog : les entrees marquees "flag": "market" n'existent pas tant que la fonction est desactivee.
+const CHANGELOG = JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'changelog.json'), 'utf8'));
+if (!MARKET_ON) CHANGELOG.versions = CHANGELOG.versions.filter(v => v.flag !== 'market');
+app.get('/changelog.json', (req, res) => res.json(CHANGELOG));
 // La preprod compte ses visites dans son propre site Umami (sinon les tests gonflent la prod)
 const INDEX_HTML_PP = INDEX_HTML.replace('73848ced-9a37-46a4-b294-0f54b56f505e', '70965d58-5f61-4e31-88ca-8496e3d6df93');
 app.get(['/', '/index.html'], (req, res) => res.type('html').send((req.hostname || '').startsWith('preprod-') ? INDEX_HTML_PP : INDEX_HTML));
@@ -536,7 +553,7 @@ app.get('/api/prices', async (req, res) => {
 });
 
 // ─── Market (prix GTL, historique, investissements) ───────────────────────────
-const marketSetup = market.mount(app, { dbAll, dbGet, dbRun, saveDb, requireAuth });
+const marketSetup = MARKET_ON ? market.mount(app, { dbAll, dbGet, dbRun, saveDb, requireAuth }) : () => {};
 
 // ─── Serve SPA ─────────────────────────────────────────────────────────────────
 // Journal des versions (pas de .html dans les URL publiques)

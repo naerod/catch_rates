@@ -2,6 +2,13 @@
   "_comment": "SOURCE DE VÉRITÉ UNIQUE du changelog CatchR : servi à /changelog.json, rendu par /changelog, lu par le badge de version du pied de page. À chaque mise à jour du site, AJOUTER une entrée EN TÊTE de 'versions' (fr + en ; les autres langues du site retombent sur l'anglais). Imposé par changelog-guard (push et déploiement).",
   "versions": [
     {
+      "v": "3.29.2",
+      "date": "2026-12-22",
+      "title": { "fr": "Données mises à l'abri", "en": "Data kept safe" },
+      "fr": ["Les données du site sont désormais conservées en dehors du conteneur : une mise à jour ne peut plus les remplacer."],
+      "en": ["The site's data is now stored outside the container: an update can no longer replace it."]
+    },
+    {
       "v": "3.29.1",
       "date": "2026-12-22",
       "title": {
@@ -77,6 +84,7 @@
     },
     {
       "v": "3.28.0",
+      "flag": "market",
       "date": "2026-11-16",
       "title": {
         "fr": "Marché du GTL",
