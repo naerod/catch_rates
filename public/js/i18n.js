@@ -252,6 +252,8 @@ const i18n = {
 document.addEventListener('naerod:langchange', e => i18n.setLang(e.detail.lang));
 
 document.addEventListener('naerod:i18n', e => {
+  // Sous 360 px « Connexion / Inscription » deborde : on laisse le libelle court de la barre partagee
+  if (e.detail.key === 'nrd_login' && matchMedia('(max-width: 359px)').matches) return;
   const v = translations[e.detail.lang || i18n.lang]?.[e.detail.key] ?? translations.en?.[e.detail.key];
   if (v) e.detail.text = v;
 });

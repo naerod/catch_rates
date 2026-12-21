@@ -2,6 +2,20 @@
   "_comment": "SOURCE DE VÉRITÉ UNIQUE du changelog CatchR : servi à /changelog.json, rendu par /changelog, lu par le badge de version du pied de page. À chaque mise à jour du site, AJOUTER une entrée EN TÊTE de 'versions' (fr + en ; les autres langues du site retombent sur l'anglais). Imposé par changelog-guard (push et déploiement).",
   "versions": [
     {
+      "v": "3.29.1",
+      "date": "2026-12-22",
+      "title": {
+        "fr": "Petits écrans",
+        "en": "Small screens"
+      },
+      "fr": [
+        "Le bouton de connexion n'est plus coupé et la page ne défile plus sur le côté sur les écrans très étroits."
+      ],
+      "en": [
+        "The login button is no longer cut off and the page no longer scrolls sideways on very narrow screens."
+      ]
+    },
+    {
       "v": "3.29",
       "date": "2026-12-11",
       "title": {
