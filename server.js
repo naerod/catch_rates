@@ -553,7 +553,7 @@ app.get('/api/prices', async (req, res) => {
 });
 
 // ─── Market (prix GTL, historique, investissements) ───────────────────────────
-const marketSetup = MARKET_ON ? market.mount(app, { dbAll, dbGet, dbRun, saveDb, requireAuth }) : () => {};
+const marketSetup = MARKET_ON ? market.mount(app, { historyDir: path.join(path.dirname(DB_PATH), 'market-history'), dbAll, dbGet, dbRun, saveDb, requireAuth }) : () => {};
 
 // ─── Serve SPA ─────────────────────────────────────────────────────────────────
 // Journal des versions (pas de .html dans les URL publiques)

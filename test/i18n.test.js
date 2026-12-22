@@ -19,7 +19,7 @@ function load(storage) {
 test('cles utilisees presentes en EN et FR', () => {
   const { T } = load({ getItem: () => null, setItem() {} });
   const used = new Set();
-  for (const f of ['js/app.js', 'js/money.js', 'js/warnings.js', 'js/tooltip.js'])
+  for (const f of ['js/app.js', 'js/money.js', 'js/warnings.js', 'js/tooltip.js', 'js/market.js'])
     for (const m of read(f).matchAll(/\b(?:i18n\.)?t\(\s*'([a-z0-9_]+)'\s*\)/g)) used.add(m[1]);
   for (const f of ['index.html', 'changelog.html'])
     for (const m of read(f).matchAll(/data-i18n(?:-placeholder)?="([a-z0-9_]+)"/g)) used.add(m[1]);

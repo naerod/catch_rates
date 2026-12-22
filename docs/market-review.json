@@ -1,0 +1,448 @@
+{
+ "unnamed": [
+  1342,
+  1765,
+  1766,
+  1767,
+  1768,
+  1769,
+  1770,
+  1771,
+  1772,
+  1773,
+  1774,
+  1775,
+  1776,
+  1777,
+  1778,
+  1779,
+  1780,
+  1781,
+  1782,
+  1783,
+  1904,
+  1905,
+  1906,
+  1907,
+  2568,
+  2569,
+  2570,
+  3391,
+  3715,
+  3726,
+  3728,
+  3729,
+  3812,
+  3813,
+  4729,
+  4733,
+  4734,
+  4735,
+  4736,
+  4737,
+  4739,
+  4740,
+  4741,
+  4742,
+  4743,
+  4744,
+  4745,
+  4746
+ ],
+ "identical": [
+  [
+   1247,
+   "Dumplings"
+  ],
+  [
+   1262,
+   "Super Calcium"
+  ],
+  [
+   1263,
+   "Hyper Calcium"
+  ],
+  [
+   1265,
+   "Super Zinc"
+  ],
+  [
+   1266,
+   "Hyper Zinc"
+  ],
+  [
+   2258,
+   "Bandana"
+  ],
+  [
+   2276,
+   "Fez"
+  ],
+  [
+   2302,
+   "Tricorne"
+  ],
+  [
+   2513,
+   "Afro"
+  ],
+  [
+   2526,
+   "Faux Hawk"
+  ],
+  [
+   2772,
+   "Rockstar"
+  ],
+  [
+   3282,
+   "Cape"
+  ],
+  [
+   3300,
+   "Poncho"
+  ],
+  [
+   3309,
+   "Proto Pack"
+  ],
+  [
+   4305,
+   "Shorts"
+  ],
+  [
+   4600,
+   "Futou"
+  ],
+  [
+   4649,
+   "Koban"
+  ],
+  [
+   5004,
+   "Poké Ball"
+  ],
+  [
+   5017,
+   "Potion"
+  ],
+  [
+   5018,
+   "Antidote"
+  ],
+  [
+   5025,
+   "Hyper Potion"
+  ],
+  [
+   5026,
+   "Super Potion"
+  ],
+  [
+   5042,
+   "Lava Cookie"
+  ],
+  [
+   5049,
+   "Calcium"
+  ],
+  [
+   5052,
+   "Zinc"
+  ],
+  [
+   5053,
+   "PP Max"
+  ],
+  [
+   5496,
+   "Love Ball"
+  ]
+ ],
+ "untranslated": [
+  [
+   1179,
+   "Sweet Scent Ocarina"
+  ],
+  [
+   1340,
+   "Blood Lotus Field Particle Effect"
+  ],
+  [
+   1491,
+   "Witch Cookie"
+  ],
+  [
+   1492,
+   "Werewolf Cookie"
+  ],
+  [
+   1507,
+   "Pure Amulet"
+  ],
+  [
+   1521,
+   "Glowing Moss"
+  ],
+  [
+   1543,
+   "Temporary Egg Incubator"
+  ],
+  [
+   1547,
+   "Chum Bucket"
+  ],
+  [
+   1590,
+   "Halloween Mystery Box"
+  ],
+  [
+   1595,
+   "Relic Note"
+  ],
+  [
+   1598,
+   "Xmas Mystery Box"
+  ],
+  [
+   1900,
+   "Plume of Feathers"
+  ],
+  [
+   1903,
+   "Lunar New Year Mystery Box"
+  ],
+  [
+   2560,
+   "Mermaid Hair"
+  ],
+  [
+   2562,
+   "Elven Ponytail"
+  ],
+  [
+   2565,
+   "Origin Hairstyle"
+  ],
+  [
+   2566,
+   "Colorful Unicorn Hair"
+  ],
+  [
+   2787,
+   "Villain Mask"
+  ],
+  [
+   3045,
+   "Kitty Face Mask"
+  ],
+  [
+   3046,
+   "Frowny Face Mask"
+  ],
+  [
+   3047,
+   "Cheeky Face Mask"
+  ],
+  [
+   3383,
+   "Ancient Coin"
+  ],
+  [
+   3384,
+   "Orange Flaming Wings"
+  ],
+  [
+   3385,
+   "Blue Flaming Wings"
+  ],
+  [
+   3386,
+   "Strange Tentacles"
+  ],
+  [
+   3387,
+   "Elven Quiver"
+  ],
+  [
+   3388,
+   "Red Petal Scarf"
+  ],
+  [
+   3389,
+   "Origin Ring"
+  ],
+  [
+   3390,
+   "Flower Cape"
+  ],
+  [
+   3716,
+   "Frankenstein Coat"
+  ],
+  [
+   3717,
+   "Puffy Witch Dress"
+  ],
+  [
+   3718,
+   "Mermaid Costume"
+  ],
+  [
+   3719,
+   "Elven Outfit"
+  ],
+  [
+   3720,
+   "Peppermint Shirt"
+  ],
+  [
+   3721,
+   "Festive Dress"
+  ],
+  [
+   3722,
+   "Spruce Coat"
+  ],
+  [
+   3724,
+   "Musketeer Tabard"
+  ],
+  [
+   3725,
+   "Origin Outfit"
+  ],
+  [
+   3808,
+   "Orange Flaming Sword"
+  ],
+  [
+   3809,
+   "Blue Flaming Sword"
+  ],
+  [
+   3810,
+   "Elven Bow"
+  ],
+  [
+   3811,
+   "Musketeer Rapier"
+  ],
+  [
+   4309,
+   "Frankenstein Pants"
+  ],
+  [
+   4310,
+   "Spruce Pants"
+  ],
+  [
+   4699,
+   "Frankenstein Mask"
+  ],
+  [
+   4700,
+   "Puffy Witch Hat"
+  ],
+  [
+   4701,
+   "Cyclops Mask"
+  ],
+  [
+   4702,
+   "Demon Horns"
+  ],
+  [
+   4704,
+   "Noh Mask"
+  ],
+  [
+   4705,
+   "Green Slime"
+  ],
+  [
+   4706,
+   "Deer Skull"
+  ],
+  [
+   4708,
+   "Froggy"
+  ],
+  [
+   4709,
+   "Red Lotus Crown"
+  ],
+  [
+   4710,
+   "Weasel Headdress"
+  ],
+  [
+   4711,
+   "Star Hairband"
+  ],
+  [
+   4713,
+   "Ice Horns"
+  ],
+  [
+   4714,
+   "Melty the Snowman"
+  ],
+  [
+   4715,
+   "Pudgy Penguin"
+  ],
+  [
+   4716,
+   "Christmas Camo"
+  ],
+  [
+   4718,
+   "Peace Apple Hat"
+  ],
+  [
+   4719,
+   "Horse Plush"
+  ],
+  [
+   4721,
+   "Panda Hat"
+  ],
+  [
+   4722,
+   "Gold Hair Ornament"
+  ],
+  [
+   4723,
+   "Red Tassel Hairclips"
+  ],
+  [
+   4724,
+   "Horse Mask"
+  ],
+  [
+   4725,
+   "Musketeer Hat"
+  ],
+  [
+   4727,
+   "Plum Blossom Hairpin"
+  ],
+  [
+   4728,
+   "Festive Lion Mask"
+  ],
+  [
+   4868,
+   "Xuanwu"
+  ],
+  [
+   4873,
+   "Rudolph"
+  ],
+  [
+   4878,
+   "Noble Steed"
+  ]
+ ]
+}

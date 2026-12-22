@@ -11,8 +11,11 @@ const Market = (() => {
   const num = n => new Intl.NumberFormat(i18n.lang).format(Math.round(n));
   const PAGE = 100;
 
+  const RANGES = [[180, 'mk_r_6m'], [365, 'mk_r_1y'], [0, 'mk_r_all']];   // jours affiches, 0 = tout
+  let pts = [];
+
   let items = null, byId = new Map(), invest = null;
-  const st = { view: 'prices', q: '', filter: 'all', sort: 'name', shown: PAGE, open: null };
+  const st = { view: 'prices', q: '', filter: 'all', sort: 'name', shown: PAGE, open: null, range: 180 };
 
   const name = i => (i18n.lang === 'fr' ? i.fr : i.en) || `${t('mk_item')} #${i.id}`;
   const fold = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -48,8 +51,10 @@ const Market = (() => {
     return list.sort(by);
   }
 
+  const pic = i => i.icon ? `<img class="mk-icon" src="/img/market/${encodeURIComponent(i.icon)}" alt="" width="24" height="24" loading="lazy">`
+    : `<span class="material-symbols-outlined mk-icon mk-icon-none" aria-hidden="true">category</span>`;
   const row = i => `<li><button type="button" class="mk-row${st.open === i.id ? ' is-open' : ''}" data-item="${i.id}" aria-expanded="${st.open === i.id}">` +
-    `<span class="mk-name">${esc(name(i))}${isNew(i) ? `<span class="mk-new">${esc(t('mk_new'))}</span>` : ''}</span>` +
+    `<span class="mk-name">${pic(i)}<span>${esc(name(i))}</span>${isNew(i) ? `<span class="mk-new">${esc(t('mk_new'))}</span>` : ''}</span>` +
     `<span class="mk-price">${num(i.price)}</span><span class="mk-qty">${num(i.qty)}</span><span class="mk-age">${ago(i.updated)}</span></button>` +
     (st.open === i.id ? `<div class="mk-detail" id="mk-detail"></div>` : '') + '</li>';
 
@@ -61,7 +66,8 @@ const Market = (() => {
       `<label class="mk-sort"><span>${esc(t('mk_sort'))}</span><select id="mk-sort">${['name', 'price', 'qty', 'recent'].map(s => `<option value="${s}"${st.sort === s ? ' selected' : ''}>${esc(t('mk_s_' + s))}</option>`).join('')}</select></label></div>` +
       (list.length ? `<div class="mk-head" aria-hidden="true"><span>${esc(t('mk_col_item'))}</span><span>${esc(t('mk_col_price'))}</span><span>${esc(t('mk_col_qty'))}</span><span>${esc(t('mk_col_age'))}</span></div>` +
         `<ul class="mk-list">${list.slice(0, st.shown).map(row).join('')}</ul>` +
-        (list.length > st.shown ? `<button type="button" class="btn btn-outline mk-more" id="mk-more">${esc(t('mk_more'))} (${list.length - st.shown})</button>` : '')
+        (list.length > st.shown ? `<button type="button" class="btn btn-outline mk-more" id="mk-more">${esc(t('mk_more'))} (${list.length - st.shown})</button>` : '') +
+        `<p class="mk-credit">${esc(t('mk_icons'))} <a href="https://pokemmo.shoutwiki.com/" target="_blank" rel="noopener">PokeMMO Wiki</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></p>`
         : `<p class="mk-empty">${icon('search_off')}<span>${esc(t('mk_none'))}</span></p>`);
     if (st.open != null) renderDetail();
   }
@@ -78,14 +84,19 @@ const Market = (() => {
     box.innerHTML = `<div class="mk-chart" id="mk-chart"><div class="mk-skel-chart"></div></div>${addForm}${nameForm}`;
     try {
       const r = await fetch(`/api/market/items/${i.id}/history`);
-      const pts = r.ok ? (await r.json()).points : [];
-      if (st.open === i.id && $('mk-chart')) $('mk-chart').innerHTML = chart(pts);
+      const got = r.ok ? (await r.json()).points : [];
+      if (st.open === i.id && $('mk-chart')) { pts = got; drawChart(); }
     } catch { if ($('mk-chart')) $('mk-chart').innerHTML = `<p class="mk-hint">${esc(t('mk_no_history'))}</p>`; }
   }
 
-  // courbe SVG simple : prix minimum par jour, 180 derniers jours
-  function chart(all) {
-    const pts = all.slice(-180);
+  function drawChart() {
+    $('mk-chart').innerHTML = `<div class="mk-seg mk-range" role="group" aria-label="${esc(t('mk_period'))}">${RANGES.map(([d, k]) => `<button type="button" data-range="${d}" aria-pressed="${st.range === d}">${esc(t(k))}</button>`).join('')}</div>` + chart(pts, st.range);
+  }
+
+  // courbe SVG simple : prix minimum par jour sur la periode choisie
+  function chart(all, days) {
+    const from = days ? new Date(Date.now() - days * 864e5).toISOString().slice(0, 10) : '';
+    const pts = all.filter(p => p.day >= from);
     if (pts.length < 2) return `<p class="mk-hint">${esc(t('mk_no_history'))}</p>`;
     const W = 600, H = 160, ys = pts.map(p => p.price), lo = Math.min(...ys), hi = Math.max(...ys) || 1;
     const x = k => (k / (pts.length - 1)) * W, y = v => H - 8 - ((v - lo) / (hi - lo || 1)) * (H - 16);
@@ -144,6 +155,7 @@ const Market = (() => {
       const el = e.target.closest('button'); if (!el) return;
       if (el.dataset.view || el.dataset.viewGo) return setView(el.dataset.view || el.dataset.viewGo);
       if (el.dataset.filter) { st.filter = el.dataset.filter; st.shown = PAGE; return renderPrices(); }
+      if (el.dataset.range) { st.range = +el.dataset.range; drawChart(); return $('mk-chart').querySelector('[aria-pressed="true"]').focus(); }
       if (el.id === 'mk-more') { st.shown += PAGE; return renderPrices(); }
       if (el.id === 'mk-retry') { await load(); return render(); }
       if (el.dataset.item) { const id = +el.dataset.item; st.open = st.open === id ? null : id; return renderPrices(); }
