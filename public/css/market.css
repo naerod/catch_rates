@@ -45,7 +45,7 @@
 .mk-range { display: flex; width: max-content; margin: 0 0 12px auto; }
 .mk-chart svg { display: block; width: 100%; height: 160px; }
 .mk-chart path { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.mk-chart-legend { display: flex; justify-content: space-between; gap: 8px; color: var(--text-muted); font-size: .8rem; }
+.mk-chart-legend { display: flex; min-height: 3em; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-muted); font-size: .8rem; }
 .mk-skel-chart { height: 240px; border-radius: var(--radius); background: var(--bg3); animation: mk-pulse 1.2s ease-in-out infinite alternate; }
 .mk-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 16px; }
 .mk-form label { display: grid; gap: 4px; color: var(--text-muted); font-size: .85rem; }
